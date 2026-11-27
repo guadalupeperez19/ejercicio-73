@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 73 - Estadísticas Básicas</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        ul { line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <h1>Ejercicio 73: Módulo de Estadísticas</h1>
+    <p>Arreglo de prueba: <strong id="arreglo-prueba"></strong></p>
+    <ul id="resultados-estadisticas"></ul>
+
+    <script>
+        const estadisticas = {
+            calcularPromedio(numeros) {
+                if (!numeros.length) return 0;
+                const suma = numeros.reduce((acc, n) => acc + n, 0);
+                return suma / numeros.length;
+            },
+            obtenerMaximo(numeros) {
+                return Math.max(...numeros);
+            },
+            obtenerMinimo(numeros) {
+                return Math.min(...numeros);
+            }
+        };
+
+        const notas = [15, 28, 9, 42, 19, 31];
+        document.getElementById("arreglo-prueba").textContent = notas.join(", ");
+
+        const promedio = estadisticas.calcularPromedio(notas);
+        const maximo = estadisticas.obtenerMaximo(notas);
+        const minimo = estadisticas.obtenerMinimo(notas);
+
+        console.log({ promedio, maximo, minimo });
+
+        const ul = document.getElementById("resultados-estadisticas");
+        [
+            `Promedio: ${promedio.toFixed(2)}`,
+            `Valor máximo: ${maximo}`,
+            `Valor mínimo: ${minimo}`
+        ].forEach((texto) => {
+            const li = document.createElement("li");
+            li.textContent = texto;
+            ul.appendChild(li);
+        });
+    </script>
+</body>
+</html>
